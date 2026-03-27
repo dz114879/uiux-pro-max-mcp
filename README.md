@@ -82,8 +82,6 @@ uiux-pro-max-mcp
 - `src/uiux_pro_max_mcp/data/`
 - `src/uiux_pro_max_mcp/data/stacks/`
 
-也就是说，在这个仓库里并不存在上一级 monorepo，也不包含 `.claude/` 目录；发布时应以 `src/uiux_pro_max_mcp/data/` 下的 package data 为准。
-
 这些资产最初来源于上游 **UI UX Pro Max Skill**：
 
 - https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
@@ -136,7 +134,41 @@ python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max
 }
 ```
 
-### 4.2 Claude Desktop / Cursor / Cline 示例文件
+### 4.2 通过 `uvx` 直接使用 TestPyPI 版本
+
+如果你希望不先手动安装包，也可以直接通过 `uvx` 启动：
+
+```bash
+uvx --index https://test.pypi.org/simple --index https://pypi.org/simple --index-strategy unsafe-best-match uiux-pro-max-mcp==0.1.1
+```
+
+手动编辑MCP配置JSON时，可写成：
+
+```json
+{
+  "mcpServers": {
+    "uiux-pro-max": {
+      "command": "uvx",
+      "args": [
+        "--index",
+        "https://test.pypi.org/simple",
+        "--index",
+        "https://pypi.org/simple",
+        "--index-strategy",
+        "unsafe-best-match",
+        "uiux-pro-max-mcp==0.1.1"
+      ],
+      "env": {
+        "UIUX_PRO_MAX_MCP_WORKSPACE_ROOT": "C:/path/to/your/workspace",
+        "UIUX_PRO_MAX_MCP_LOG_LEVEL": "INFO",
+        "UIUX_PRO_MAX_MCP_PRELOAD_CACHE": "true"
+      }
+    }
+  }
+}
+```
+
+### 4.3 Claude Desktop / Cursor / Cline 示例文件
 
 可直接参考：
 

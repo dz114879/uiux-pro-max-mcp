@@ -4,7 +4,25 @@
       "command": "uiux-pro-max-mcp",
       "env": {
         "UIUX_PRO_MAX_MCP_WORKSPACE_ROOT": "C:/path/to/your/workspace",
-        "UIUX_PRO_MAX_MCP_LOG_LEVEL": "INFO"
+        "UIUX_PRO_MAX_MCP_LOG_LEVEL": "INFO",
+        "UIUX_PRO_MAX_MCP_PRELOAD_CACHE": "true"
+      }
+    },
+    "uiux-pro-max-testpypi": {
+      "command": "uvx",
+      "args": [
+        "--index",
+        "https://test.pypi.org/simple",
+        "--index",
+        "https://pypi.org/simple",
+        "--index-strategy",
+        "unsafe-best-match",
+        "uiux-pro-max-mcp==0.1.1"
+      ],
+      "env": {
+        "UIUX_PRO_MAX_MCP_WORKSPACE_ROOT": "C:/path/to/your/workspace",
+        "UIUX_PRO_MAX_MCP_LOG_LEVEL": "INFO",
+        "UIUX_PRO_MAX_MCP_PRELOAD_CACHE": "true"
       }
     }
   }
