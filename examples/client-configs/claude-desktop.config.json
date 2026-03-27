@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "uiux-pro-max": {
+      "command": "uiux-pro-max-mcp",
+      "env": {
+        "UIUX_PRO_MAX_MCP_WORKSPACE_ROOT": "C:/path/to/your/workspace"
+      }
+    }
+  }
+}

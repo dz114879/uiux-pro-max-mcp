@@ -1,0 +1,1052 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-03-27T07:52:46.571025+00:00",
+  "source_of_truth": {
+    "kind": "cli_skill",
+    "skill_root": ".claude/skills/ui-ux-pro-max",
+    "stack_config_file": ".claude/skills/ui-ux-pro-max/scripts/core.py",
+    "sync_script": "mcp/scripts/sync_cli_skill_assets.py"
+  },
+  "domains": [
+    {
+      "slug": "style",
+      "file": "styles.csv",
+      "search_cols": [
+        "Style Category",
+        "Keywords",
+        "Best For",
+        "Type",
+        "AI Prompt Keywords"
+      ],
+      "output_cols": [
+        "Style Category",
+        "Type",
+        "Keywords",
+        "Primary Colors",
+        "Effects & Animation",
+        "Best For",
+        "Performance",
+        "Accessibility",
+        "Framework Compatibility",
+        "Complexity",
+        "AI Prompt Keywords",
+        "CSS/Technical Keywords",
+        "Implementation Checklist",
+        "Design System Variables"
+      ],
+      "required_columns": [
+        "Style Category",
+        "Keywords",
+        "Best For",
+        "Type",
+        "AI Prompt Keywords",
+        "Primary Colors",
+        "Effects & Animation",
+        "Performance",
+        "Accessibility",
+        "Framework Compatibility",
+        "Complexity",
+        "CSS/Technical Keywords",
+        "Implementation Checklist",
+        "Design System Variables"
+      ],
+      "row_count": 84,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/styles.csv"
+    },
+    {
+      "slug": "color",
+      "file": "colors.csv",
+      "search_cols": [
+        "Product Type",
+        "Notes"
+      ],
+      "output_cols": [
+        "Product Type",
+        "Primary",
+        "On Primary",
+        "Secondary",
+        "On Secondary",
+        "Accent",
+        "On Accent",
+        "Background",
+        "Foreground",
+        "Card",
+        "Card Foreground",
+        "Muted",
+        "Muted Foreground",
+        "Border",
+        "Destructive",
+        "On Destructive",
+        "Ring",
+        "Notes"
+      ],
+      "required_columns": [
+        "Product Type",
+        "Notes",
+        "Primary",
+        "On Primary",
+        "Secondary",
+        "On Secondary",
+        "Accent",
+        "On Accent",
+        "Background",
+        "Foreground",
+        "Card",
+        "Card Foreground",
+        "Muted",
+        "Muted Foreground",
+        "Border",
+        "Destructive",
+        "On Destructive",
+        "Ring"
+      ],
+      "row_count": 161,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/colors.csv"
+    },
+    {
+      "slug": "chart",
+      "file": "charts.csv",
+      "search_cols": [
+        "Data Type",
+        "Keywords",
+        "Best Chart Type",
+        "When to Use",
+        "When NOT to Use",
+        "Accessibility Notes"
+      ],
+      "output_cols": [
+        "Data Type",
+        "Keywords",
+        "Best Chart Type",
+        "Secondary Options",
+        "When to Use",
+        "When NOT to Use",
+        "Data Volume Threshold",
+        "Color Guidance",
+        "Accessibility Grade",
+        "Accessibility Notes",
+        "A11y Fallback",
+        "Library Recommendation",
+        "Interactive Level"
+      ],
+      "required_columns": [
+        "Data Type",
+        "Keywords",
+        "Best Chart Type",
+        "When to Use",
+        "When NOT to Use",
+        "Accessibility Notes",
+        "Secondary Options",
+        "Data Volume Threshold",
+        "Color Guidance",
+        "Accessibility Grade",
+        "A11y Fallback",
+        "Library Recommendation",
+        "Interactive Level"
+      ],
+      "row_count": 25,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/charts.csv"
+    },
+    {
+      "slug": "landing",
+      "file": "landing.csv",
+      "search_cols": [
+        "Pattern Name",
+        "Keywords",
+        "Conversion Optimization",
+        "Section Order"
+      ],
+      "output_cols": [
+        "Pattern Name",
+        "Keywords",
+        "Section Order",
+        "Primary CTA Placement",
+        "Color Strategy",
+        "Conversion Optimization"
+      ],
+      "required_columns": [
+        "Pattern Name",
+        "Keywords",
+        "Conversion Optimization",
+        "Section Order",
+        "Primary CTA Placement",
+        "Color Strategy"
+      ],
+      "row_count": 34,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/landing.csv"
+    },
+    {
+      "slug": "product",
+      "file": "products.csv",
+      "search_cols": [
+        "Product Type",
+        "Keywords",
+        "Primary Style Recommendation",
+        "Key Considerations"
+      ],
+      "output_cols": [
+        "Product Type",
+        "Keywords",
+        "Primary Style Recommendation",
+        "Secondary Styles",
+        "Landing Page Pattern",
+        "Dashboard Style (if applicable)",
+        "Color Palette Focus"
+      ],
+      "required_columns": [
+        "Product Type",
+        "Keywords",
+        "Primary Style Recommendation",
+        "Key Considerations",
+        "Secondary Styles",
+        "Landing Page Pattern",
+        "Dashboard Style (if applicable)",
+        "Color Palette Focus"
+      ],
+      "row_count": 161,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/products.csv"
+    },
+    {
+      "slug": "ux",
+      "file": "ux-guidelines.csv",
+      "search_cols": [
+        "Category",
+        "Issue",
+        "Description",
+        "Platform"
+      ],
+      "output_cols": [
+        "Category",
+        "Issue",
+        "Platform",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "required_columns": [
+        "Category",
+        "Issue",
+        "Description",
+        "Platform",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "row_count": 99,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/ux-guidelines.csv"
+    },
+    {
+      "slug": "typography",
+      "file": "typography.csv",
+      "search_cols": [
+        "Font Pairing Name",
+        "Category",
+        "Mood/Style Keywords",
+        "Best For",
+        "Heading Font",
+        "Body Font"
+      ],
+      "output_cols": [
+        "Font Pairing Name",
+        "Category",
+        "Heading Font",
+        "Body Font",
+        "Mood/Style Keywords",
+        "Best For",
+        "Google Fonts URL",
+        "CSS Import",
+        "Tailwind Config",
+        "Notes"
+      ],
+      "required_columns": [
+        "Font Pairing Name",
+        "Category",
+        "Mood/Style Keywords",
+        "Best For",
+        "Heading Font",
+        "Body Font",
+        "Google Fonts URL",
+        "CSS Import",
+        "Tailwind Config",
+        "Notes"
+      ],
+      "row_count": 73,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/typography.csv"
+    },
+    {
+      "slug": "icons",
+      "file": "icons.csv",
+      "search_cols": [
+        "Category",
+        "Icon Name",
+        "Keywords",
+        "Best For"
+      ],
+      "output_cols": [
+        "Category",
+        "Icon Name",
+        "Keywords",
+        "Library",
+        "Import Code",
+        "Usage",
+        "Best For",
+        "Style"
+      ],
+      "required_columns": [
+        "Category",
+        "Icon Name",
+        "Keywords",
+        "Best For",
+        "Library",
+        "Import Code",
+        "Usage",
+        "Style"
+      ],
+      "row_count": 105,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/icons.csv"
+    },
+    {
+      "slug": "react",
+      "file": "react-performance.csv",
+      "search_cols": [
+        "Category",
+        "Issue",
+        "Keywords",
+        "Description"
+      ],
+      "output_cols": [
+        "Category",
+        "Issue",
+        "Platform",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "required_columns": [
+        "Category",
+        "Issue",
+        "Keywords",
+        "Description",
+        "Platform",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "row_count": 44,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/react-performance.csv"
+    },
+    {
+      "slug": "web",
+      "file": "app-interface.csv",
+      "search_cols": [
+        "Category",
+        "Issue",
+        "Keywords",
+        "Description"
+      ],
+      "output_cols": [
+        "Category",
+        "Issue",
+        "Platform",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "required_columns": [
+        "Category",
+        "Issue",
+        "Keywords",
+        "Description",
+        "Platform",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "row_count": 30,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/web-interface.csv"
+    },
+    {
+      "slug": "google-fonts",
+      "file": "google-fonts.csv",
+      "search_cols": [
+        "Family",
+        "Category",
+        "Stroke",
+        "Classifications",
+        "Keywords",
+        "Subsets",
+        "Designers"
+      ],
+      "output_cols": [
+        "Family",
+        "Category",
+        "Stroke",
+        "Classifications",
+        "Styles",
+        "Variable Axes",
+        "Subsets",
+        "Designers",
+        "Popularity Rank",
+        "Google Fonts URL"
+      ],
+      "required_columns": [
+        "Family",
+        "Category",
+        "Stroke",
+        "Classifications",
+        "Keywords",
+        "Subsets",
+        "Designers",
+        "Styles",
+        "Variable Axes",
+        "Popularity Rank",
+        "Google Fonts URL"
+      ],
+      "row_count": 1923,
+      "source_relative_path": null
+    }
+  ],
+  "stacks": [
+    {
+      "slug": "html-tailwind",
+      "file": "stacks/html-tailwind.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 55,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv"
+    },
+    {
+      "slug": "react",
+      "file": "stacks/react.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 53,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/react.csv"
+    },
+    {
+      "slug": "nextjs",
+      "file": "stacks/nextjs.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 52,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/nextjs.csv"
+    },
+    {
+      "slug": "astro",
+      "file": "stacks/astro.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 53,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/astro.csv"
+    },
+    {
+      "slug": "vue",
+      "file": "stacks/vue.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 49,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/vue.csv"
+    },
+    {
+      "slug": "nuxtjs",
+      "file": "stacks/nuxtjs.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 58,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv"
+    },
+    {
+      "slug": "nuxt-ui",
+      "file": "stacks/nuxt-ui.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 50,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv"
+    },
+    {
+      "slug": "svelte",
+      "file": "stacks/svelte.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 53,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/svelte.csv"
+    },
+    {
+      "slug": "swiftui",
+      "file": "stacks/swiftui.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 50,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/swiftui.csv"
+    },
+    {
+      "slug": "react-native",
+      "file": "stacks/react-native.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 51,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/react-native.csv"
+    },
+    {
+      "slug": "flutter",
+      "file": "stacks/flutter.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 52,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/flutter.csv"
+    },
+    {
+      "slug": "shadcn",
+      "file": "stacks/shadcn.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 60,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/shadcn.csv"
+    },
+    {
+      "slug": "jetpack-compose",
+      "file": "stacks/jetpack-compose.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 52,
+      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv"
+    }
+  ],
+  "validation": {
+    "stack_required_columns": [
+      "No",
+      "Category",
+      "Guideline",
+      "Description",
+      "Do",
+      "Don't",
+      "Code Good",
+      "Code Bad",
+      "Severity",
+      "Docs URL"
+    ],
+    "stack_count": 13,
+    "extra_destination_stack_files": [],
+    "domain_count": 11,
+    "domain_required_columns": {
+      "style": [
+        "Style Category",
+        "Keywords",
+        "Best For",
+        "Type",
+        "AI Prompt Keywords",
+        "Primary Colors",
+        "Effects & Animation",
+        "Performance",
+        "Accessibility",
+        "Framework Compatibility",
+        "Complexity",
+        "CSS/Technical Keywords",
+        "Implementation Checklist",
+        "Design System Variables"
+      ],
+      "color": [
+        "Product Type",
+        "Notes",
+        "Primary",
+        "On Primary",
+        "Secondary",
+        "On Secondary",
+        "Accent",
+        "On Accent",
+        "Background",
+        "Foreground",
+        "Card",
+        "Card Foreground",
+        "Muted",
+        "Muted Foreground",
+        "Border",
+        "Destructive",
+        "On Destructive",
+        "Ring"
+      ],
+      "chart": [
+        "Data Type",
+        "Keywords",
+        "Best Chart Type",
+        "When to Use",
+        "When NOT to Use",
+        "Accessibility Notes",
+        "Secondary Options",
+        "Data Volume Threshold",
+        "Color Guidance",
+        "Accessibility Grade",
+        "A11y Fallback",
+        "Library Recommendation",
+        "Interactive Level"
+      ],
+      "landing": [
+        "Pattern Name",
+        "Keywords",
+        "Conversion Optimization",
+        "Section Order",
+        "Primary CTA Placement",
+        "Color Strategy"
+      ],
+      "product": [
+        "Product Type",
+        "Keywords",
+        "Primary Style Recommendation",
+        "Key Considerations",
+        "Secondary Styles",
+        "Landing Page Pattern",
+        "Dashboard Style (if applicable)",
+        "Color Palette Focus"
+      ],
+      "ux": [
+        "Category",
+        "Issue",
+        "Description",
+        "Platform",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "typography": [
+        "Font Pairing Name",
+        "Category",
+        "Mood/Style Keywords",
+        "Best For",
+        "Heading Font",
+        "Body Font",
+        "Google Fonts URL",
+        "CSS Import",
+        "Tailwind Config",
+        "Notes"
+      ],
+      "icons": [
+        "Category",
+        "Icon Name",
+        "Keywords",
+        "Best For",
+        "Library",
+        "Import Code",
+        "Usage",
+        "Style"
+      ],
+      "react": [
+        "Category",
+        "Issue",
+        "Keywords",
+        "Description",
+        "Platform",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "web": [
+        "Category",
+        "Issue",
+        "Keywords",
+        "Description",
+        "Platform",
+        "Do",
+        "Don't",
+        "Code Example Good",
+        "Code Example Bad",
+        "Severity"
+      ],
+      "google-fonts": [
+        "Family",
+        "Category",
+        "Stroke",
+        "Classifications",
+        "Keywords",
+        "Subsets",
+        "Designers",
+        "Styles",
+        "Variable Axes",
+        "Popularity Rank",
+        "Google Fonts URL"
+      ]
+    }
+  }
+}

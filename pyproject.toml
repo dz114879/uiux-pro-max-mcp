@@ -1,0 +1,37 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "uiux-pro-max-mcp"
+dynamic = ["version"]
+description = "Python MCP server for UI/UX knowledge search and design-system generation"
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [
+  { name = "UI UX Pro Max MCP contributors" }
+]
+dependencies = [
+  "mcp>=1.2.0"
+]
+
+[project.scripts]
+uiux-pro-max-mcp = "uiux_pro_max_mcp.server:main"
+
+[tool.setuptools]
+package-dir = {"" = "src"}
+include-package-data = true
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["uiux_pro_max_mcp*"]
+
+[tool.setuptools.package-data]
+uiux_pro_max_mcp = [
+  "data/*.json",
+  "data/*.csv",
+  "data/stacks/*.csv"
+]
+
+[tool.setuptools.dynamic]
+version = { attr = "uiux_pro_max_mcp.__version__" }
