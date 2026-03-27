@@ -139,7 +139,7 @@ python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max
 如果你希望不先手动安装包，也可以直接通过 `uvx` 启动：
 
 ```bash
-uvx --index https://test.pypi.org/simple --index https://pypi.org/simple --index-strategy unsafe-best-match uiux-pro-max-mcp==0.1.1
+uvx --index https://test.pypi.org/simple --index https://pypi.org/simple --index-strategy unsafe-best-match uiux-pro-max-mcp==0.1.2
 ```
 
 手动编辑MCP配置JSON时，可写成：
