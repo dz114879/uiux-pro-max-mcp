@@ -7,12 +7,13 @@ import unittest
 import zipfile
 from pathlib import Path
 
-from uiux_pro_max_mcp.catalog import AVAILABLE_STACKS
+from uiux_pro_max_mcp.catalog import AVAILABLE_STACKS, iter_template_specs
 
 PROJECT_ROOT = Path(__file__).resolve().parents[1]
 EXPECTED_PACKAGE_DATA_SUFFIXES = (
     "uiux_pro_max_mcp/data/catalog-manifest.json",
     *(f"uiux_pro_max_mcp/data/stacks/{stack}.csv" for stack in AVAILABLE_STACKS),
+    *(f"uiux_pro_max_mcp/templates/{spec['file']}" for spec in iter_template_specs()),
 )
 
 
@@ -20,7 +21,8 @@ class BuildArtifactPackageDataTests(unittest.TestCase):
     maxDiff = None
 
     def test_python_build_outputs_wheel_and_sdist_with_manifest_and_all_stack_csvs(self) -> None:
-        self.assertEqual(13, len(AVAILABLE_STACKS), "This release guardrail expects the current 13-stack catalog.")
+        self.assertTrue({"angular", "laravel", "threejs"}.issubset(set(AVAILABLE_STACKS)))
+        self.assertGreaterEqual(len(tuple(iter_template_specs())), 3)
 
         with tempfile.TemporaryDirectory() as temp_dir:
             temp_path = Path(temp_dir)

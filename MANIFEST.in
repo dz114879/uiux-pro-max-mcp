@@ -1,3 +1,4 @@
 include README.md
 recursive-include src/uiux_pro_max_mcp/data *.csv *.json
+recursive-include src/uiux_pro_max_mcp/templates *.md *.json
 recursive-include examples *.json

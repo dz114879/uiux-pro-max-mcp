@@ -20,6 +20,8 @@ class ServerSmokeTests(unittest.IsolatedAsyncioTestCase):
         self.temp_dir.cleanup()
 
     async def test_stdio_server_registers_expected_tools_resources_and_runtime_flow(self) -> None:
+        from uiux_pro_max_mcp.catalog import AVAILABLE_STACKS, DOMAIN_CONFIG, iter_template_specs
+
         from mcp import ClientSession, StdioServerParameters
         from mcp.client.stdio import stdio_client
 
@@ -82,7 +84,7 @@ class ServerSmokeTests(unittest.IsolatedAsyncioTestCase):
                         "diagnostics",
                     },
                     "write_design_system_files": {"status", "design_system_dir", "created_files", "overwritten_files", "created_directories", "page", "overwrite", "output_dir", "workspace_root", "design_system"},
-                    "get_uiux_metadata": {"package_version", "server_name", "package_root", "data_dir", "workspace_root", "domains", "stacks", "output_formats", "tools", "resources", "domain_files", "stack_files", "reasoning_file", "catalog"},
+                    "get_uiux_metadata": {"package_version", "server_name", "package_root", "data_dir", "workspace_root", "domains", "stacks", "output_formats", "tools", "resources", "domain_files", "stack_files", "template_files", "reasoning_file", "catalog"},
                     "get_uiux_diagnostics": {"package_version", "server_name", "workspace_root", "python_version", "platform", "startup", "last_refresh", "search_cache", "design_system_runtime", "resources", "tools", "environment"},
                     "refresh_uiux_cache": {"status", "force_reload", "include_stacks", "refreshed_at", "search", "design_system"},
                 }
@@ -91,12 +93,11 @@ class ServerSmokeTests(unittest.IsolatedAsyncioTestCase):
 
                 resources = await session.list_resources()
                 resource_uris = {str(resource.uri) for resource in resources.resources}
+                expected_resource_uris = {"uiux://quick-reference", "uiux://diagnostics"}
+                expected_resource_uris.update(spec["resource_uri"] for spec in iter_template_specs() if spec.get("resource_uri"))
                 self.assertSetEqual(
                     resource_uris,
-                    {
-                        "uiux://quick-reference",
-                        "uiux://diagnostics",
-                    },
+                    expected_resource_uris,
                 )
 
                 quick_reference = await session.read_resource("uiux://quick-reference")
@@ -104,14 +105,17 @@ class ServerSmokeTests(unittest.IsolatedAsyncioTestCase):
                 self.assertIn("search_uiux_knowledge", quick_reference_text)
                 self.assertIn("refresh_uiux_cache", quick_reference_text)
                 self.assertIn("html-tailwind", quick_reference_text)
+                self.assertIn("threejs", quick_reference_text)
 
                 metadata_result = await session.call_tool("get_uiux_metadata")
                 metadata_payload = self._extract_payload(metadata_result)
-                self.assertEqual(13, len(metadata_payload["stacks"]))
+                self.assertEqual(len(AVAILABLE_STACKS), len(metadata_payload["stacks"]))
                 self.assertIn("html-tailwind", metadata_payload["stacks"])
+                self.assertIn("threejs", metadata_payload["stacks"])
                 self.assertIn("react-native", metadata_payload["stacks"])
                 self.assertTrue(metadata_payload["stack_files"]["html-tailwind"]["exists"])
-                self.assertIn(".claude/skills/ui-ux-pro-max", metadata_payload["catalog"]["source_of_truth"])
+                self.assertTrue(metadata_payload["template_files"]["base/quick-reference.md"]["exists"])
+                self.assertIn("SKILL/cli/assets", metadata_payload["catalog"]["source_of_truth"])
 
                 search_result = await session.call_tool(
                     "search_uiux_knowledge",
@@ -143,7 +147,10 @@ class ServerSmokeTests(unittest.IsolatedAsyncioTestCase):
                 refresh_payload = self._extract_payload(refresh_result)
                 self.assertEqual("success", refresh_payload["status"])
                 self.assertEqual("success", refresh_payload["search"]["status"])
-                self.assertGreaterEqual(refresh_payload["search"]["preloaded_count"], 13)
+                self.assertGreaterEqual(
+                    refresh_payload["search"]["preloaded_count"],
+                    len(DOMAIN_CONFIG) + len(AVAILABLE_STACKS),
+                )
 
                 write_result = await session.call_tool(
                     "write_design_system_files",
@@ -168,6 +175,11 @@ class ServerSmokeTests(unittest.IsolatedAsyncioTestCase):
                 diagnostics_text = self._extract_resource_text(diagnostics_resource)
                 self.assertIn("UI UX Pro Max Diagnostics", diagnostics_text)
                 self.assertIn("Search Cache", diagnostics_text)
+
+                skill_quick_reference_resource = await session.read_resource("uiux://skill-quick-reference")
+                skill_quick_reference_text = self._extract_resource_text(skill_quick_reference_resource)
+                self.assertIn("## When to Apply", skill_quick_reference_text)
+                self.assertIn("Must Use", skill_quick_reference_text)
 
     def _extract_payload(self, tool_result):
         structured = getattr(tool_result, "structuredContent", None)

@@ -7,7 +7,7 @@ from functools import lru_cache
 from pathlib import Path
 from typing import Any
 
-from .config import DATA_DIR
+from .config import DATA_DIR, TEMPLATES_DIR
 
 CATALOG_MANIFEST_FILE = DATA_DIR / "catalog-manifest.json"
 
@@ -204,22 +204,108 @@ STACK_COMMON_CONFIG = {
 }
 
 DEFAULT_STACK_ORDER = (
-    "html-tailwind",
-    "react",
-    "nextjs",
+    "angular",
     "astro",
-    "vue",
-    "nuxtjs",
+    "flutter",
+    "html-tailwind",
+    "jetpack-compose",
+    "laravel",
+    "nextjs",
     "nuxt-ui",
+    "nuxtjs",
+    "react-native",
+    "react",
+    "shadcn",
     "svelte",
     "swiftui",
-    "react-native",
-    "flutter",
-    "shadcn",
-    "jetpack-compose",
+    "threejs",
+    "vue",
 )
 
 AVAILABLE_DOMAINS = tuple(DOMAIN_CONFIG.keys())
+
+RETAINED_RUNTIME_DOMAIN_OVERRIDES = {
+    "landing": "Retain the current MCP landing catalog until the upstream SKILL asset regains feature parity.",
+    "web": "Retain the vetted MCP app-interface guidance while the upstream asset remains a divergent web-only variant.",
+}
+
+_DEFAULT_TEMPLATE_RESOURCE_CONFIG = {
+    "base/quick-reference.md": {
+        "slug": "skill-quick-reference",
+        "kind": "base",
+        "mime_type": "text/markdown",
+        "resource_uri": "uiux://skill-quick-reference",
+        "name": "uiux_skill_quick_reference_template",
+        "title": "UI UX Pro Max Upstream Skill Quick Reference",
+        "description": "Raw quick-reference template synced from SKILL/cli/assets/templates/base/quick-reference.md.",
+    },
+    "base/skill-content.md": {
+        "slug": "skill-content",
+        "kind": "base",
+        "mime_type": "text/markdown",
+        "resource_uri": "uiux://skill-content",
+        "name": "uiux_skill_content_template",
+        "title": "UI UX Pro Max Upstream Skill Content Template",
+        "description": "Raw skill-content template synced from SKILL/cli/assets/templates/base/skill-content.md.",
+    },
+}
+
+
+def _discover_template_relative_files() -> tuple[str, ...]:
+    if not TEMPLATES_DIR.exists():
+        return ()
+
+    discovered = {
+        path.relative_to(TEMPLATES_DIR).as_posix()
+        for path in TEMPLATES_DIR.rglob("*")
+        if path.is_file()
+    }
+    priority = list(_DEFAULT_TEMPLATE_RESOURCE_CONFIG.keys())
+    ordered = [relative_file for relative_file in priority if relative_file in discovered]
+    ordered.extend(sorted(relative_file for relative_file in discovered if relative_file not in set(priority)))
+    return tuple(ordered)
+
+
+def build_template_manifest_entry(relative_file: str, *, source_relative_path: str | None = None) -> dict[str, Any]:
+    normalized_file = str(Path(relative_file)).replace("\\", "/")
+    entry = _DEFAULT_TEMPLATE_RESOURCE_CONFIG.get(normalized_file)
+    if entry is None:
+        path = Path(normalized_file)
+        if path.parts[:1] == ("platforms",) and path.suffix.lower() == ".json":
+            platform = path.stem
+            entry = {
+                "slug": platform,
+                "kind": "platform",
+                "mime_type": "application/json",
+                "resource_uri": f"uiux://platform-templates/{platform}",
+                "name": f"uiux_platform_template_{platform.replace('-', '_')}",
+                "title": f"UI UX Pro Max Platform Template ({platform})",
+                "description": f"Upstream platform installation template for {platform} synced from SKILL/cli/assets/templates/{normalized_file}.",
+            }
+        else:
+            entry = {
+                "slug": normalized_file.replace("/", "-").replace(".", "-"),
+                "kind": path.parent.name or "template",
+                "mime_type": "application/json" if path.suffix.lower() == ".json" else "text/markdown",
+                "resource_uri": None,
+                "name": f"uiux_template_{path.stem.replace('-', '_')}",
+                "title": f"UI UX Pro Max Template ({normalized_file})",
+                "description": f"Packaged template asset synced from SKILL/cli/assets/templates/{normalized_file}.",
+            }
+
+    manifest_entry = {
+        "slug": entry["slug"],
+        "kind": entry["kind"],
+        "file": normalized_file,
+        "mime_type": entry["mime_type"],
+        "resource_uri": entry["resource_uri"],
+        "name": entry["name"],
+        "title": entry["title"],
+        "description": entry["description"],
+    }
+    if source_relative_path is not None:
+        manifest_entry["source_relative_path"] = source_relative_path
+    return manifest_entry
 
 
 def _ordered_unique(values: list[str]) -> list[str]:
@@ -233,16 +319,30 @@ def _ordered_unique(values: list[str]) -> list[str]:
 
 
 def _build_domain_manifest_entries() -> list[dict[str, Any]]:
-    return [
-        {
-            "slug": domain,
-            "file": config["file"],
-            "search_cols": list(config["search_cols"]),
-            "output_cols": list(config["output_cols"]),
-            "required_columns": _ordered_unique([*config["search_cols"], *config["output_cols"]]),
-        }
-        for domain, config in DOMAIN_CONFIG.items()
-    ]
+    entries: list[dict[str, Any]] = []
+    for domain, config in DOMAIN_CONFIG.items():
+        source_relative_path = f"SKILL/cli/assets/data/{config['file']}"
+        sync_status = "synced"
+        sync_reason = None
+        if domain in RETAINED_RUNTIME_DOMAIN_OVERRIDES:
+            source_relative_path = f"mcp/src/uiux_pro_max_mcp/data/{config['file']}"
+            sync_status = "retained_runtime"
+            sync_reason = RETAINED_RUNTIME_DOMAIN_OVERRIDES[domain]
+
+        entries.append(
+            {
+                "slug": domain,
+                "file": config["file"],
+                "search_cols": list(config["search_cols"]),
+                "output_cols": list(config["output_cols"]),
+                "required_columns": _ordered_unique([*config["search_cols"], *config["output_cols"]]),
+                "source_relative_path": source_relative_path,
+                "upstream_relative_path": f"SKILL/cli/assets/data/{config['file']}",
+                "sync_status": sync_status,
+                "sync_reason": sync_reason,
+            }
+        )
+    return entries
 
 
 def _build_default_stack_manifest_entries() -> list[dict[str, Any]]:
@@ -254,27 +354,53 @@ def _build_default_stack_manifest_entries() -> list[dict[str, Any]]:
             "search_cols": list(STACK_COMMON_CONFIG["search_cols"]),
             "output_cols": list(STACK_COMMON_CONFIG["output_cols"]),
             "required_columns": list(required_columns),
-            "source_relative_path": f"data/stacks/{slug}.csv",
+            "source_relative_path": f"SKILL/cli/assets/data/stacks/{slug}.csv",
+            "normalization": "inject_row_numbers" if slug == "threejs" else "canonical",
         }
         for slug in DEFAULT_STACK_ORDER
     ]
 
 
+def _build_default_template_manifest_entries() -> list[dict[str, Any]]:
+    return [
+        build_template_manifest_entry(
+            relative_file,
+            source_relative_path=f"SKILL/cli/assets/templates/{relative_file}",
+        )
+        for relative_file in _discover_template_relative_files()
+    ]
+
+
 def _build_fallback_manifest() -> dict[str, Any]:
     return {
-        "schema_version": 1,
+        "schema_version": 2,
         "generated_at": None,
         "source_of_truth": {
-            "kind": "fallback",
-            "skill_root": ".claude/skills/ui-ux-pro-max",
-            "stack_config_file": ".claude/skills/ui-ux-pro-max/scripts/core.py",
+            "kind": "cli_assets",
+            "skill_root": "SKILL/cli/assets",
+            "data_root": "SKILL/cli/assets/data",
+            "templates_root": "SKILL/cli/assets/templates",
+            "reference_root": "SKILL/src/ui-ux-pro-max",
+            "historical_reference_root": ".claude/skills/ui-ux-pro-max",
             "sync_script": "mcp/scripts/sync_cli_skill_assets.py",
+            "stack_discovery": {
+                "mode": "scan_glob",
+                "glob": "data/stacks/*.csv",
+            },
+            "domain_sync_policy": {
+                "mode": "audited",
+                "retained_runtime_domains": sorted(RETAINED_RUNTIME_DOMAIN_OVERRIDES),
+            },
         },
         "domains": _build_domain_manifest_entries(),
         "stacks": _build_default_stack_manifest_entries(),
+        "templates": _build_default_template_manifest_entries(),
         "validation": {
             "stack_required_columns": ["No", *STACK_COMMON_CONFIG["output_cols"]],
             "stack_count": len(DEFAULT_STACK_ORDER),
+            "domain_count": len(DOMAIN_CONFIG),
+            "template_count": len(_discover_template_relative_files()),
+            "retained_runtime_domains": sorted(RETAINED_RUNTIME_DOMAIN_OVERRIDES),
         },
     }
 
@@ -312,13 +438,31 @@ def _build_stack_specs() -> tuple[dict[str, Any], ...]:
                 "required_columns": list(entry.get("required_columns") or default_required_columns),
                 "row_count": int(entry.get("row_count") or 0),
                 "source_relative_path": entry.get("source_relative_path"),
+                "normalization": entry.get("normalization"),
             }
         )
 
     return tuple(normalized_specs)
 
 
+def _build_template_specs() -> tuple[dict[str, Any], ...]:
+    manifest = load_catalog_manifest()
+    template_entries = manifest.get("templates") or _build_default_template_manifest_entries()
+    normalized_specs: list[dict[str, Any]] = []
+
+    for entry in template_entries:
+        if not isinstance(entry, dict):
+            continue
+        relative_file = str(entry.get("file") or "")
+        template_entry = build_template_manifest_entry(relative_file)
+        template_entry["source_relative_path"] = entry.get("source_relative_path")
+        normalized_specs.append(template_entry)
+
+    return tuple(normalized_specs)
+
+
 _STACK_SPECS = _build_stack_specs()
+_TEMPLATE_SPECS = _build_template_specs()
 STACK_CONFIG = {
     spec["slug"]: {
         "file": spec["file"],
@@ -329,6 +473,13 @@ STACK_CONFIG = {
     for spec in _STACK_SPECS
 }
 AVAILABLE_STACKS = tuple(spec["slug"] for spec in _STACK_SPECS)
+TEMPLATE_CONFIG = {spec["slug"]: dict(spec) for spec in _TEMPLATE_SPECS}
+AVAILABLE_TEMPLATE_SLUGS = tuple(spec["slug"] for spec in _TEMPLATE_SPECS)
+AVAILABLE_TEMPLATE_PLATFORMS = tuple(
+    spec["slug"]
+    for spec in _TEMPLATE_SPECS
+    if spec["kind"] == "platform"
+)
 
 
 def iter_domain_specs() -> list[dict[str, Any]]:
@@ -346,6 +497,10 @@ def iter_domain_specs() -> list[dict[str, Any]]:
 
 def iter_stack_specs() -> list[dict[str, Any]]:
     return [dict(spec) for spec in _STACK_SPECS]
+
+
+def iter_template_specs() -> list[dict[str, Any]]:
+    return [dict(spec) for spec in _TEMPLATE_SPECS]
 
 
 def get_domain_spec(domain: str) -> dict[str, Any]:
@@ -370,6 +525,10 @@ def get_stack_spec(stack: str) -> dict[str, Any]:
     }
 
 
+def get_template_spec(template_slug: str) -> dict[str, Any]:
+    return dict(TEMPLATE_CONFIG[template_slug])
+
+
 def get_domain_file(domain: str, data_dir: Path | None = None) -> Path:
     resolved_data_dir = data_dir or DATA_DIR
     return resolved_data_dir / DOMAIN_CONFIG[domain]["file"]
@@ -380,6 +539,11 @@ def get_stack_file(stack: str, data_dir: Path | None = None) -> Path:
     return resolved_data_dir / STACK_CONFIG[stack]["file"]
 
 
+def get_template_file(template_slug: str, templates_dir: Path | None = None) -> Path:
+    resolved_templates_dir = templates_dir or TEMPLATES_DIR
+    return resolved_templates_dir / TEMPLATE_CONFIG[template_slug]["file"]
+
+
 def get_catalog_source_of_truth() -> dict[str, Any]:
     source_of_truth = load_catalog_manifest().get("source_of_truth")
     return dict(source_of_truth) if isinstance(source_of_truth, dict) else {}
@@ -388,17 +552,24 @@ def get_catalog_source_of_truth() -> dict[str, Any]:
 __all__ = [
     "AVAILABLE_DOMAINS",
     "AVAILABLE_STACKS",
+    "AVAILABLE_TEMPLATE_PLATFORMS",
+    "AVAILABLE_TEMPLATE_SLUGS",
     "CATALOG_MANIFEST_FILE",
     "DEFAULT_STACK_ORDER",
     "DOMAIN_CONFIG",
     "STACK_COMMON_CONFIG",
     "STACK_CONFIG",
+    "TEMPLATE_CONFIG",
+    "build_template_manifest_entry",
     "get_catalog_source_of_truth",
     "get_domain_file",
     "get_domain_spec",
     "get_stack_file",
     "get_stack_spec",
+    "get_template_file",
+    "get_template_spec",
     "iter_domain_specs",
     "iter_stack_specs",
+    "iter_template_specs",
     "load_catalog_manifest",
 ]

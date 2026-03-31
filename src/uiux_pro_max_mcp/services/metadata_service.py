@@ -18,6 +18,8 @@ from ..catalog import (
     get_catalog_source_of_truth,
     get_domain_file,
     get_stack_file,
+    get_template_file,
+    iter_template_specs,
     load_catalog_manifest,
 )
 from ..config import (
@@ -38,12 +40,12 @@ if TYPE_CHECKING:  # pragma: no cover - typing only
     from .design_system_service import DesignSystemService
     from .search_service import SearchService
 
-RESOURCE_DESCRIPTORS = [
+_BASE_RESOURCE_DESCRIPTORS = [
     {
         "uri": "uiux://quick-reference",
         "name": "uiux_quick_reference",
         "mime_type": "text/markdown",
-        "description": "Quick reference for supported tools, domains, stacks, output formats, and safety rules.",
+        "description": "Quick reference for supported tools, resources, domains, stacks, output formats, and safety rules.",
     },
     {
         "uri": "uiux://diagnostics",
@@ -92,6 +94,23 @@ TOOL_DESCRIPTORS = [
 ]
 
 
+def build_resource_descriptors() -> list[dict[str, str]]:
+    descriptors = [dict(descriptor) for descriptor in _BASE_RESOURCE_DESCRIPTORS]
+    for spec in iter_template_specs():
+        resource_uri = spec.get("resource_uri")
+        if not resource_uri:
+            continue
+        descriptors.append(
+            {
+                "uri": str(resource_uri),
+                "name": str(spec["name"]),
+                "mime_type": str(spec["mime_type"]),
+                "description": str(spec["description"]),
+            }
+        )
+    return descriptors
+
+
 class MetadataService:
     """Expose discovery-friendly metadata and runtime diagnostics for MCP clients."""
 
@@ -119,6 +138,10 @@ class MetadataService:
 
     def get_metadata_raw(self) -> JsonDict:
         manifest = load_catalog_manifest()
+        template_specs = iter_template_specs()
+        resource_descriptors = build_resource_descriptors()
+        source_of_truth = get_catalog_source_of_truth()
+
         domain_files = {
             domain: self._build_file_metadata(get_domain_file(domain, self.data_dir))
             for domain in AVAILABLE_DOMAINS
@@ -127,8 +150,11 @@ class MetadataService:
             stack: self._build_file_metadata(get_stack_file(stack, self.data_dir))
             for stack in AVAILABLE_STACKS
         }
+        template_files = {
+            spec["file"]: self._build_file_metadata(get_template_file(spec["slug"]))
+            for spec in template_specs
+        }
         reasoning_file = self._build_file_metadata(self.data_dir / REASONING_FILE)
-        source_of_truth = get_catalog_source_of_truth()
 
         return {
             "package_version": __version__,
@@ -140,16 +166,19 @@ class MetadataService:
             "stacks": list(AVAILABLE_STACKS),
             "output_formats": list(SUPPORTED_OUTPUT_FORMATS),
             "tools": TOOL_DESCRIPTORS,
-            "resources": RESOURCE_DESCRIPTORS,
+            "resources": resource_descriptors,
             "domain_files": domain_files,
             "stack_files": stack_files,
+            "template_files": template_files,
             "reasoning_file": reasoning_file,
             "catalog": {
                 "manifest_file": to_portable_path(CATALOG_MANIFEST_FILE),
                 "manifest_generated_at": manifest.get("generated_at"),
-                "source_of_truth": source_of_truth.get("skill_root", ".claude/skills/ui-ux-pro-max"),
+                "source_of_truth": self._format_source_of_truth(source_of_truth),
                 "stack_count": len(AVAILABLE_STACKS),
                 "domain_count": len(AVAILABLE_DOMAINS),
+                "template_count": len(template_specs),
+                "template_platform_count": sum(1 for spec in template_specs if spec.get("kind") == "platform"),
             },
         }
 
@@ -174,7 +203,7 @@ class MetadataService:
             "last_refresh": self.last_refresh_state,
             "search_cache": search_cache,
             "design_system_runtime": design_runtime,
-            "resources": RESOURCE_DESCRIPTORS,
+            "resources": metadata["resources"],
             "tools": TOOL_DESCRIPTORS,
             "environment": {
                 "workspace_root_env_var": WORKSPACE_ROOT_ENV_VAR,
@@ -253,10 +282,14 @@ class MetadataService:
                 f"## Supported Stacks ({metadata['catalog']['stack_count']})",
                 ", ".join(metadata["stacks"]),
                 "",
+                f"## Packaged Templates ({metadata['catalog']['template_count']})",
+                "- Base templates: `base/quick-reference.md`, `base/skill-content.md`.",
+                f"- Platform templates: {metadata['catalog']['template_platform_count']} JSON files exposed under `uiux://platform-templates/{{platform}}`.",
+                "",
                 "## Recommended Stack Usage",
                 "- `search_stack_guidelines` requires an explicit `stack` argument.",
                 "- Recommended default reference stack for generic web UI work: `html-tailwind`.",
-                "- Example stacks: `html-tailwind`, `react`, `react-native`, `swiftui`, `flutter`.",
+                "- Example stacks: `html-tailwind`, `react`, `angular`, `laravel`, `threejs`, `react-native`, `swiftui`, `flutter`.",
                 "",
                 "## Supported Output Formats",
                 ", ".join(metadata["output_formats"]),
@@ -312,7 +345,7 @@ class MetadataService:
             "file": filepath.name,
             "path": to_portable_path(filepath),
             "exists": filepath.exists(),
-            "row_count": self._count_rows(filepath) if filepath.exists() else 0,
+            "row_count": self._count_rows(filepath) if filepath.exists() and filepath.suffix.lower() == ".csv" else 0,
         }
 
     def _count_rows(self, filepath: Path) -> int:
@@ -331,3 +364,14 @@ class MetadataService:
 
     def _runtime_now(self) -> str:
         return datetime.now(timezone.utc).isoformat()
+
+    def _format_source_of_truth(self, source_of_truth: dict[str, object]) -> str:
+        primary_root = str(source_of_truth.get("skill_root") or "SKILL/cli/assets")
+        parts = [primary_root]
+        reference_root = source_of_truth.get("reference_root")
+        historical_root = source_of_truth.get("historical_reference_root")
+        if reference_root:
+            parts.append(f"ref: {reference_root}")
+        if historical_root:
+            parts.append(f"historical: {historical_root}")
+        return f"{parts[0]} ({'; '.join(parts[1:])})" if len(parts) > 1 else parts[0]

@@ -32,7 +32,7 @@ def register_search_tools(server: "FastMCP | Any", search_service: SearchService
         stack: str,
         max_results: int | None = None,
     ) -> StackGuidelineSearchOutput:
-        """Search stack-specific UI/UX implementation guidance across web, native, and mobile stacks such as html-tailwind, react, react-native, swiftui, or flutter."""
+        """Search stack-specific UI/UX implementation guidance across web, native, and mobile stacks such as html-tailwind, react, angular, laravel, threejs, react-native, swiftui, or flutter."""
 
         response = search_service.search_stack_guidelines(
             query=query,

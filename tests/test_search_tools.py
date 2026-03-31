@@ -5,10 +5,13 @@ from uiux_pro_max_mcp.services import DesignSystemService, MetadataService, Sear
 
 
 STACK_QUERY_FIXTURES = {
+    "angular": "standalone components",
     "html-tailwind": "animate pulse transition",
+    "laravel": "blade components",
     "react": "useState local state",
     "react-native": "StyleSheet inline styles",
     "swiftui": "@State local state",
+    "threejs": "CDN version lock",
 }
 
 
@@ -91,10 +94,14 @@ class SearchToolContractTests(unittest.TestCase):
         self.assertTrue(payload["domain_files"]["style"]["exists"])
         self.assertGreater(payload["domain_files"]["style"]["row_count"], 0)
         self.assertTrue(payload["stack_files"]["html-tailwind"]["exists"])
+        self.assertTrue(payload["stack_files"]["threejs"]["exists"])
         self.assertGreater(payload["stack_files"]["react-native"]["row_count"], 0)
         self.assertEqual(len(AVAILABLE_STACKS), payload["catalog"]["stack_count"])
-        self.assertIn(".claude/skills/ui-ux-pro-max", payload["catalog"]["source_of_truth"])
+        self.assertIn("SKILL/cli/assets", payload["catalog"]["source_of_truth"])
+        self.assertGreater(payload["catalog"]["template_count"], 0)
+        self.assertTrue(payload["template_files"]["base/quick-reference.md"]["exists"])
         self.assertTrue(any(resource["uri"] == "uiux://quick-reference" for resource in payload["resources"]))
+        self.assertTrue(any(resource["uri"] == "uiux://skill-quick-reference" for resource in payload["resources"]))
         self.assertTrue(any(tool["name"] == "refresh_uiux_cache" for tool in payload["tools"]))
 
     def test_get_uiux_diagnostics_and_refresh_runtime_include_cache_and_resources(self) -> None:
@@ -118,6 +125,8 @@ class SearchToolContractTests(unittest.TestCase):
         self.assertIn("search_uiux_knowledge", quick_reference)
         self.assertIn("html-tailwind", quick_reference)
         self.assertIn("react-native", quick_reference)
+        self.assertIn("threejs", quick_reference)
+        self.assertIn("uiux://skill-quick-reference", quick_reference)
         self.assertIn("UI UX Pro Max Diagnostics", diagnostics_markdown)
 
 

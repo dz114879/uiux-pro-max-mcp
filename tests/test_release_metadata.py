@@ -24,10 +24,12 @@ class ReleaseMetadataTests(unittest.TestCase):
         self.assertIn("src/uiux_pro_max_mcp.egg-info", readme_text)
         self.assertIn("python -m build", readme_text)
         self.assertIn("python -m twine check dist/*", readme_text)
-        self.assertIn(".claude/skills/ui-ux-pro-max", readme_text)
+        self.assertIn("SKILL/cli/assets", readme_text)
         self.assertIn("python scripts/sync_cli_skill_assets.py --dry-run", readme_text)
         self.assertIn("html-tailwind", readme_text)
+        self.assertIn("threejs", readme_text)
         self.assertIn("react-native", readme_text)
+        self.assertIn("uiux://skill-quick-reference", readme_text)
 
 
 if __name__ == "__main__":

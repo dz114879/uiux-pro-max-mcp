@@ -35,6 +35,8 @@ class CatalogDescriptor(TypedDict):
     source_of_truth: str
     stack_count: int
     domain_count: int
+    template_count: int
+    template_platform_count: int
 
 
 class FileMetadata(TypedDict):
@@ -331,6 +333,7 @@ class MetadataOutput(TypedDict):
     domain_files: dict[str, FileMetadata]
     catalog: CatalogDescriptor
     stack_files: dict[str, FileMetadata]
+    template_files: dict[str, FileMetadata]
     reasoning_file: FileMetadata
 
 

@@ -8,7 +8,7 @@
 - 在工作区内安全写入 `MASTER.md` 与页面 override 文件
 - 提供 runtime diagnostics、cache refresh、catalog metadata 与 MCP resources
 
-当前 MCP 已对齐 CLI skill 的 **13-stack** 指南资产，覆盖 Web / Native / Mobile 多栈场景。
+当前 MCP 已对齐 `SKILL/cli/assets` 的 **16-stack** 指南资产，并额外打包上游 `templates/**` 模板资源，覆盖 Web / Native / Mobile 多栈场景。
 
 ---
 
@@ -77,41 +77,56 @@ uiux-pro-max-mcp
 
 ## 3. 资产来源与同步方式
 
-对于当前这个独立的 `mcp/` 仓库、GitHub 源码包以及 TestPyPI / PyPI 发布物，**实际随仓库与随包发布**的 stack 指南资产位于：
+当前 `mcp/` 包内实际随仓库 / wheel / sdist 发布的资产位于：
 
 - `src/uiux_pro_max_mcp/data/`
 - `src/uiux_pro_max_mcp/data/stacks/`
+- `src/uiux_pro_max_mcp/templates/`
 
-这些资产最初来源于上游 **UI UX Pro Max Skill**：
+本仓库当前采用以下 provenance 约定：
+
+1. **主源（source of truth）**：`SKILL/cli/assets`
+2. **源码参考**：`SKILL/src/ui-ux-pro-max`
+3. **历史参考**：`.claude/skills/ui-ux-pro-max`
+
+其中：
+
+- stack catalog 通过扫描 `SKILL/cli/assets/data/stacks/*.csv` 生成
+- `threejs.csv` 在同步阶段会被规范化到统一 stack schema（自动补 `No` 列并重排 header）
+- `templates/base/*.md` 与 `templates/platforms/*.json` 会同步到 MCP 包内
+- domain CSV 采用“审计后同步”的策略：当前已切到 `SKILL/cli/assets` 主治理链路，同时保留少量经审计确认更适合作为运行时版本的 MCP 本地变体
+
+这些资产最初来源于上游 **UI UX Pro Max Skill / CLI assets**：
 
 - https://github.com/nextlevelbuilder/ui-ux-pro-max-skill
 - License: MIT
 
-如果你手头同时维护一份上游 skill 源目录，可以使用仓库内的同步脚本把外部 skill 数据回灌到 MCP 包数据目录，避免 GitHub 源码、MCP 包内数据与上游 skill 快照漂移：
+如果你手头同时维护一份上游 skill 仓库副本，可以使用同步脚本把 `SKILL/cli/assets` 回灌到 MCP 包内，避免 GitHub 源码、MCP 包数据、template 资源与上游资产漂移：
 
 ```bash
-python scripts/sync_cli_skill_assets.py --dry-run --source-root /path/to/ui-ux-pro-max
-python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max
+python scripts/sync_cli_skill_assets.py --dry-run --source-root /path/to/ui-ux-pro-max/SKILL/cli/assets
+python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max/SKILL/cli/assets
 ```
 
-如果你的本地目录结构刚好保留了上一级仓库中的 `.claude/skills/ui-ux-pro-max`，也可以省略 `--source-root`，脚本会默认尝试该路径。
+如果你的本地工作区就是当前 monorepo 结构，也可以省略 `--source-root`；脚本默认会尝试 `SKILL/cli/assets`。
 
 脚本会：
 
-- 读取 `--source-root/scripts/core.py` 中的 stack 定义
-- 校验 stack CSV 字段结构
-- 同步 `data/stacks/*.csv` 到 `src/uiux_pro_max_mcp/data/stacks/`
+- 扫描 `--source-root/data/stacks/*.csv` 自动发现可用 stacks
+- 对 stack CSV 做统一 schema 校验与规范化
+- 同步 audited domain CSV / stack CSV 到 `src/uiux_pro_max_mcp/data/`
+- 同步 `templates/**` 到 `src/uiux_pro_max_mcp/templates/`
 - 生成 `src/uiux_pro_max_mcp/data/catalog-manifest.json`
 
 如果你要更新 stack 资产，推荐流程是：
 
-1. 准备或更新本地 UI UX Pro Max Skill 源目录（例如上游仓库副本或 npm 包解压目录）
-2. 运行 `python scripts/sync_cli_skill_assets.py --dry-run --source-root /path/to/ui-ux-pro-max`
-3. 运行 `python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max`
+1. 准备或更新本地 UI UX Pro Max Skill 源目录
+2. 运行 `python scripts/sync_cli_skill_assets.py --dry-run --source-root /path/to/ui-ux-pro-max/SKILL/cli/assets`
+3. 运行 `python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max/SKILL/cli/assets`
 4. 执行测试
 5. 再构建/发布 MCP
 
-如果你只是使用或发布这个独立 MCP 仓库，而不是维护上游 skill，则无需额外准备 `.claude/` 目录。
+如果你只是使用或发布这个独立 MCP 仓库，而不是维护上游 skill，则无需额外准备 `.claude/` 目录；`.claude` 现在仅作为历史参考，不再是同步主源。
 
 ---
 
@@ -156,7 +171,7 @@ uvx --index https://test.pypi.org/simple --index https://pypi.org/simple --index
         "https://pypi.org/simple",
         "--index-strategy",
         "unsafe-best-match",
-        "uiux-pro-max-mcp==0.1.1"
+        "uiux-pro-max-mcp==0.1.2"
       ],
       "env": {
         "UIUX_PRO_MAX_MCP_WORKSPACE_ROOT": "C:/path/to/your/workspace",
@@ -179,7 +194,7 @@ uvx --index https://test.pypi.org/simple --index https://pypi.org/simple --index
 
 ---
 
-## 5. 支持的 Domains 与 13 个 Stacks
+## 5. 支持的 Domains 与 16 个 Stacks
 
 ### 5.1 Knowledge domains
 
@@ -199,24 +214,27 @@ uvx --index https://test.pypi.org/simple --index https://pypi.org/simple --index
 
 ### 5.2 Stack guidelines
 
-当前支持的 13 个 stack：
+当前支持的 16 个 stack：
 
-- `html-tailwind`
-- `react`
-- `nextjs`
+- `angular`
 - `astro`
-- `vue`
-- `nuxtjs`
+- `flutter`
+- `html-tailwind`
+- `jetpack-compose`
+- `laravel`
+- `nextjs`
 - `nuxt-ui`
+- `nuxtjs`
+- `react-native`
+- `react`
+- `shadcn`
 - `svelte`
 - `swiftui`
-- `react-native`
-- `flutter`
-- `shadcn`
-- `jetpack-compose`
+- `threejs`
+- `vue`
 
 > 建议：MCP tool 层保持显式参数设计，`search_stack_guidelines` 仍要求传入 `stack`。
-> 若你只是做通用 web UI，可优先从 `html-tailwind` 开始参考。
+> 若你只是做通用 web UI，可优先从 `html-tailwind` 开始参考；若是 3D / Angular / Laravel 项目，也可直接查对应 stack 指南。
 
 ---
 
@@ -307,6 +325,9 @@ uvx --index https://test.pypi.org/simple --index https://pypi.org/simple --index
 
 - `uiux://quick-reference`
 - `uiux://diagnostics`
+- `uiux://skill-quick-reference`
+- `uiux://skill-content`
+- `uiux://platform-templates/{platform}`
 
 ---
 
@@ -383,7 +404,7 @@ python -m compileall src tests
 当前测试覆盖：
 
 - Search service / tool contract
-- 多 stack search contract（含 `html-tailwind` / `react` / `react-native` / `swiftui`）
+- 多 stack search contract（含 `html-tailwind` / `react` / `angular` / `laravel` / `threejs` / `react-native` / `swiftui`）
 - Catalog manifest / stack 目录一致性 / 字段校验
 - Design-system service / rendering contract
 - Persistence 安全与覆盖策略
@@ -474,7 +495,7 @@ python -m pip install --force-reinstall dist/uiux_pro_max_mcp-0.1.0-py3-none-any
 
 ### 10.4 打包资源说明
 
-本项目通过以下方式保证 CSV / manifest 数据被包含进发布包：
+本项目通过以下方式保证 data / manifest / templates 资产被包含进发布包：
 
 1. `pyproject.toml` 中声明 `package-data`
 2. `MANIFEST.in` 中声明 source distribution 资源包含规则
@@ -484,14 +505,16 @@ python -m pip install --force-reinstall dist/uiux_pro_max_mcp-0.1.0-py3-none-any
 - `src/uiux_pro_max_mcp/data/*.csv`
 - `src/uiux_pro_max_mcp/data/*.json`
 - `src/uiux_pro_max_mcp/data/stacks/*.csv`
+- `src/uiux_pro_max_mcp/templates/base/*.md`
+- `src/uiux_pro_max_mcp/templates/platforms/*.json`
 
 ### 10.5 发布护栏建议
 
 发布前至少执行以下检查：
 
 ```bash
-python scripts/sync_cli_skill_assets.py --dry-run --source-root /path/to/ui-ux-pro-max
-python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max
+python scripts/sync_cli_skill_assets.py --dry-run --source-root /path/to/ui-ux-pro-max/SKILL/cli/assets
+python scripts/sync_cli_skill_assets.py --source-root /path/to/ui-ux-pro-max/SKILL/cli/assets
 python -m unittest discover -s tests -v -p "test_*.py"
 python -m build
 python -m twine check dist/*
@@ -499,15 +522,16 @@ python -m twine check dist/*
 
 这样可以确保：
 
-- 外部 skill 源目录（如果你提供了 `--source-root`）与 MCP stack 资产未漂移
+- 外部 skill 源目录（如果你提供了 `--source-root`）与 MCP stack / template 资产未漂移
 - `catalog-manifest.json` 与运行时 stack 目录一致
-- wheel / editable install 均包含完整数据资产
+- wheel / editable install 均包含完整 data + templates 资产
 
 ---
 
 ## 11. 维护提示
 
 - stack 资产变更时，不要手工复制单个 CSV 后就直接发布。
-- 如果你有上游 skill 源目录，优先更新该源目录，再通过同步脚本回灌到 MCP package data。
+- 如果你有上游 skill 源目录，优先更新 `SKILL/cli/assets`，再通过同步脚本回灌到 MCP package data / templates。
 - 如果你替换了磁盘上的 CSV / reasoning 文件，记得调用 `refresh_uiux_cache`。
 - 如需查看当前能力边界，优先使用 `get_uiux_metadata` 与 `uiux://quick-reference`。
+- 如需查看上游模板资产，优先读取 `uiux://skill-quick-reference`、`uiux://skill-content` 与 `uiux://platform-templates/{platform}`。

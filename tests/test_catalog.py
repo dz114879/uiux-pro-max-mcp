@@ -7,6 +7,7 @@ from uiux_pro_max_mcp.catalog import (
     STACK_COMMON_CONFIG,
     iter_domain_specs,
     iter_stack_specs,
+    iter_template_specs,
     load_catalog_manifest,
 )
 from uiux_pro_max_mcp.config import DATA_DIR
@@ -22,7 +23,9 @@ class CatalogTests(unittest.TestCase):
 
         self.assertEqual(list(AVAILABLE_STACKS), manifest_slugs)
         self.assertEqual(expected_stack_files, actual_stack_files)
-        self.assertEqual(13, len(manifest_slugs))
+        self.assertTrue({"angular", "laravel", "threejs"}.issubset(set(manifest_slugs)))
+        self.assertEqual(len(AVAILABLE_STACKS), manifest["validation"]["stack_count"])
+        self.assertEqual("SKILL/cli/assets", manifest["source_of_truth"]["skill_root"])
 
     def test_stack_files_share_expected_columns(self) -> None:
         expected_headers = ["No", *STACK_COMMON_CONFIG["output_cols"]]
@@ -40,6 +43,17 @@ class CatalogTests(unittest.TestCase):
                     headers = set(reader.fieldnames or [])
                 for column in spec["required_columns"]:
                     self.assertIn(column, headers)
+
+    def test_template_manifest_and_package_directory_match(self) -> None:
+        manifest = load_catalog_manifest()
+        manifest_template_files = sorted(entry["file"] for entry in manifest.get("templates", []))
+        actual_template_files = sorted(
+            path.relative_to(DATA_DIR.parent / "templates").as_posix()
+            for path in (DATA_DIR.parent / "templates").rglob("*")
+            if path.is_file()
+        )
+        self.assertEqual(sorted(spec["file"] for spec in iter_template_specs()), manifest_template_files)
+        self.assertEqual(manifest_template_files, actual_template_files)
 
 
 if __name__ == "__main__":

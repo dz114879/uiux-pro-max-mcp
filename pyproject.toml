@@ -30,7 +30,9 @@ include = ["uiux_pro_max_mcp*"]
 uiux_pro_max_mcp = [
   "data/*.json",
   "data/*.csv",
-  "data/stacks/*.csv"
+  "data/stacks/*.csv",
+  "templates/base/*.md",
+  "templates/platforms/*.json"
 ]
 
 [tool.setuptools.dynamic]

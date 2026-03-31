@@ -1,11 +1,41 @@
 {
-  "schema_version": 1,
-  "generated_at": "2026-03-27T07:52:46.571025+00:00",
+  "schema_version": 2,
+  "generated_at": "2026-03-31T13:35:34.730953+00:00",
   "source_of_truth": {
-    "kind": "cli_skill",
-    "skill_root": ".claude/skills/ui-ux-pro-max",
-    "stack_config_file": ".claude/skills/ui-ux-pro-max/scripts/core.py",
-    "sync_script": "mcp/scripts/sync_cli_skill_assets.py"
+    "kind": "cli_assets",
+    "skill_root": "SKILL/cli/assets",
+    "data_root": "SKILL/cli/assets/data",
+    "templates_root": "SKILL/cli/assets/templates",
+    "reference_root": "SKILL/src/ui-ux-pro-max",
+    "historical_reference_root": ".claude/skills/ui-ux-pro-max",
+    "sync_script": "mcp/scripts/sync_cli_skill_assets.py",
+    "stack_discovery": {
+      "mode": "scan_glob",
+      "glob": "data/stacks/*.csv",
+      "required_runtime_headers": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "compatibility_strategies": [
+        "inject_row_numbers_when_no_column_is_missing",
+        "reorder_known_columns_to_canonical_order"
+      ]
+    },
+    "domain_sync_policy": {
+      "mode": "audited",
+      "retained_runtime_domains": [
+        "landing",
+        "web"
+      ]
+    }
   },
   "domains": [
     {
@@ -51,7 +81,10 @@
         "Design System Variables"
       ],
       "row_count": 84,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/styles.csv"
+      "source_relative_path": "SKILL/cli/assets/data/styles.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/styles.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "color",
@@ -101,7 +134,10 @@
         "Ring"
       ],
       "row_count": 161,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/colors.csv"
+      "source_relative_path": "SKILL/cli/assets/data/colors.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/colors.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "chart",
@@ -145,7 +181,10 @@
         "Interactive Level"
       ],
       "row_count": 25,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/charts.csv"
+      "source_relative_path": "SKILL/cli/assets/data/charts.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/charts.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "landing",
@@ -173,7 +212,10 @@
         "Color Strategy"
       ],
       "row_count": 34,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/landing.csv"
+      "source_relative_path": "mcp/src/uiux_pro_max_mcp/data/landing.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/landing.csv",
+      "sync_status": "retained_runtime",
+      "sync_reason": "Retain the current MCP landing catalog until the upstream SKILL asset regains feature parity."
     },
     {
       "slug": "product",
@@ -204,7 +246,10 @@
         "Color Palette Focus"
       ],
       "row_count": 161,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/products.csv"
+      "source_relative_path": "SKILL/cli/assets/data/products.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/products.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "ux",
@@ -238,7 +283,10 @@
         "Severity"
       ],
       "row_count": 99,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/ux-guidelines.csv"
+      "source_relative_path": "SKILL/cli/assets/data/ux-guidelines.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/ux-guidelines.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "typography",
@@ -276,7 +324,10 @@
         "Notes"
       ],
       "row_count": 73,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/typography.csv"
+      "source_relative_path": "SKILL/cli/assets/data/typography.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/typography.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "icons",
@@ -307,8 +358,11 @@
         "Usage",
         "Style"
       ],
-      "row_count": 105,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/icons.csv"
+      "row_count": 104,
+      "source_relative_path": "SKILL/cli/assets/data/icons.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/icons.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "react",
@@ -343,7 +397,10 @@
         "Severity"
       ],
       "row_count": 44,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/react-performance.csv"
+      "source_relative_path": "SKILL/cli/assets/data/react-performance.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/react-performance.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     },
     {
       "slug": "web",
@@ -378,7 +435,10 @@
         "Severity"
       ],
       "row_count": 30,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/web-interface.csv"
+      "source_relative_path": "mcp/src/uiux_pro_max_mcp/data/app-interface.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/app-interface.csv",
+      "sync_status": "retained_runtime",
+      "sync_reason": "Retain the vetted MCP app-interface guidance while the upstream asset remains a divergent web-only variant."
     },
     {
       "slug": "google-fonts",
@@ -418,13 +478,16 @@
         "Google Fonts URL"
       ],
       "row_count": 1923,
-      "source_relative_path": null
+      "source_relative_path": "SKILL/cli/assets/data/google-fonts.csv",
+      "upstream_relative_path": "SKILL/cli/assets/data/google-fonts.csv",
+      "sync_status": "synced",
+      "sync_reason": null
     }
   ],
   "stacks": [
     {
-      "slug": "html-tailwind",
-      "file": "stacks/html-tailwind.csv",
+      "slug": "angular",
+      "file": "stacks/angular.csv",
       "search_cols": [
         "Category",
         "Guideline",
@@ -455,80 +518,9 @@
         "Severity",
         "Docs URL"
       ],
-      "row_count": 55,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/html-tailwind.csv"
-    },
-    {
-      "slug": "react",
-      "file": "stacks/react.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 53,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/react.csv"
-    },
-    {
-      "slug": "nextjs",
-      "file": "stacks/nextjs.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 52,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/nextjs.csv"
+      "row_count": 50,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/angular.csv",
+      "normalization": "canonical"
     },
     {
       "slug": "astro",
@@ -564,223 +556,8 @@
         "Docs URL"
       ],
       "row_count": 53,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/astro.csv"
-    },
-    {
-      "slug": "vue",
-      "file": "stacks/vue.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 49,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/vue.csv"
-    },
-    {
-      "slug": "nuxtjs",
-      "file": "stacks/nuxtjs.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 58,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/nuxtjs.csv"
-    },
-    {
-      "slug": "nuxt-ui",
-      "file": "stacks/nuxt-ui.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 50,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/nuxt-ui.csv"
-    },
-    {
-      "slug": "svelte",
-      "file": "stacks/svelte.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 53,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/svelte.csv"
-    },
-    {
-      "slug": "swiftui",
-      "file": "stacks/swiftui.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 50,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/swiftui.csv"
-    },
-    {
-      "slug": "react-native",
-      "file": "stacks/react-native.csv",
-      "search_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't"
-      ],
-      "output_cols": [
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "required_columns": [
-        "No",
-        "Category",
-        "Guideline",
-        "Description",
-        "Do",
-        "Don't",
-        "Code Good",
-        "Code Bad",
-        "Severity",
-        "Docs URL"
-      ],
-      "row_count": 51,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/react-native.csv"
+      "source_relative_path": "SKILL/cli/assets/data/stacks/astro.csv",
+      "normalization": "canonical"
     },
     {
       "slug": "flutter",
@@ -816,11 +593,12 @@
         "Docs URL"
       ],
       "row_count": 52,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/flutter.csv"
+      "source_relative_path": "SKILL/cli/assets/data/stacks/flutter.csv",
+      "normalization": "canonical"
     },
     {
-      "slug": "shadcn",
-      "file": "stacks/shadcn.csv",
+      "slug": "html-tailwind",
+      "file": "stacks/html-tailwind.csv",
       "search_cols": [
         "Category",
         "Guideline",
@@ -851,8 +629,9 @@
         "Severity",
         "Docs URL"
       ],
-      "row_count": 60,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/shadcn.csv"
+      "row_count": 55,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/html-tailwind.csv",
+      "normalization": "canonical"
     },
     {
       "slug": "jetpack-compose",
@@ -888,7 +667,637 @@
         "Docs URL"
       ],
       "row_count": 52,
-      "source_relative_path": ".claude/skills/ui-ux-pro-max/data/stacks/jetpack-compose.csv"
+      "source_relative_path": "SKILL/cli/assets/data/stacks/jetpack-compose.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "laravel",
+      "file": "stacks/laravel.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 50,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/laravel.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "nextjs",
+      "file": "stacks/nextjs.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 52,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/nextjs.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "nuxt-ui",
+      "file": "stacks/nuxt-ui.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 50,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/nuxt-ui.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "nuxtjs",
+      "file": "stacks/nuxtjs.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 58,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/nuxtjs.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "react-native",
+      "file": "stacks/react-native.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 51,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/react-native.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "react",
+      "file": "stacks/react.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 53,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/react.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "shadcn",
+      "file": "stacks/shadcn.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 60,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/shadcn.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "svelte",
+      "file": "stacks/svelte.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 53,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/svelte.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "swiftui",
+      "file": "stacks/swiftui.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 50,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/swiftui.csv",
+      "normalization": "canonical"
+    },
+    {
+      "slug": "threejs",
+      "file": "stacks/threejs.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 53,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/threejs.csv",
+      "normalization": "inject_row_numbers"
+    },
+    {
+      "slug": "vue",
+      "file": "stacks/vue.csv",
+      "search_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't"
+      ],
+      "output_cols": [
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "required_columns": [
+        "No",
+        "Category",
+        "Guideline",
+        "Description",
+        "Do",
+        "Don't",
+        "Code Good",
+        "Code Bad",
+        "Severity",
+        "Docs URL"
+      ],
+      "row_count": 49,
+      "source_relative_path": "SKILL/cli/assets/data/stacks/vue.csv",
+      "normalization": "canonical"
+    }
+  ],
+  "templates": [
+    {
+      "slug": "skill-quick-reference",
+      "kind": "base",
+      "file": "base/quick-reference.md",
+      "mime_type": "text/markdown",
+      "resource_uri": "uiux://skill-quick-reference",
+      "name": "uiux_skill_quick_reference_template",
+      "title": "UI UX Pro Max Upstream Skill Quick Reference",
+      "description": "Raw quick-reference template synced from SKILL/cli/assets/templates/base/quick-reference.md.",
+      "source_relative_path": "SKILL/cli/assets/templates/base/quick-reference.md"
+    },
+    {
+      "slug": "skill-content",
+      "kind": "base",
+      "file": "base/skill-content.md",
+      "mime_type": "text/markdown",
+      "resource_uri": "uiux://skill-content",
+      "name": "uiux_skill_content_template",
+      "title": "UI UX Pro Max Upstream Skill Content Template",
+      "description": "Raw skill-content template synced from SKILL/cli/assets/templates/base/skill-content.md.",
+      "source_relative_path": "SKILL/cli/assets/templates/base/skill-content.md"
+    },
+    {
+      "slug": "agent",
+      "kind": "platform",
+      "file": "platforms/agent.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/agent",
+      "name": "uiux_platform_template_agent",
+      "title": "UI UX Pro Max Platform Template (agent)",
+      "description": "Upstream platform installation template for agent synced from SKILL/cli/assets/templates/platforms/agent.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/agent.json"
+    },
+    {
+      "slug": "augment",
+      "kind": "platform",
+      "file": "platforms/augment.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/augment",
+      "name": "uiux_platform_template_augment",
+      "title": "UI UX Pro Max Platform Template (augment)",
+      "description": "Upstream platform installation template for augment synced from SKILL/cli/assets/templates/platforms/augment.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/augment.json"
+    },
+    {
+      "slug": "claude",
+      "kind": "platform",
+      "file": "platforms/claude.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/claude",
+      "name": "uiux_platform_template_claude",
+      "title": "UI UX Pro Max Platform Template (claude)",
+      "description": "Upstream platform installation template for claude synced from SKILL/cli/assets/templates/platforms/claude.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/claude.json"
+    },
+    {
+      "slug": "codebuddy",
+      "kind": "platform",
+      "file": "platforms/codebuddy.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/codebuddy",
+      "name": "uiux_platform_template_codebuddy",
+      "title": "UI UX Pro Max Platform Template (codebuddy)",
+      "description": "Upstream platform installation template for codebuddy synced from SKILL/cli/assets/templates/platforms/codebuddy.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/codebuddy.json"
+    },
+    {
+      "slug": "codex",
+      "kind": "platform",
+      "file": "platforms/codex.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/codex",
+      "name": "uiux_platform_template_codex",
+      "title": "UI UX Pro Max Platform Template (codex)",
+      "description": "Upstream platform installation template for codex synced from SKILL/cli/assets/templates/platforms/codex.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/codex.json"
+    },
+    {
+      "slug": "continue",
+      "kind": "platform",
+      "file": "platforms/continue.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/continue",
+      "name": "uiux_platform_template_continue",
+      "title": "UI UX Pro Max Platform Template (continue)",
+      "description": "Upstream platform installation template for continue synced from SKILL/cli/assets/templates/platforms/continue.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/continue.json"
+    },
+    {
+      "slug": "copilot",
+      "kind": "platform",
+      "file": "platforms/copilot.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/copilot",
+      "name": "uiux_platform_template_copilot",
+      "title": "UI UX Pro Max Platform Template (copilot)",
+      "description": "Upstream platform installation template for copilot synced from SKILL/cli/assets/templates/platforms/copilot.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/copilot.json"
+    },
+    {
+      "slug": "cursor",
+      "kind": "platform",
+      "file": "platforms/cursor.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/cursor",
+      "name": "uiux_platform_template_cursor",
+      "title": "UI UX Pro Max Platform Template (cursor)",
+      "description": "Upstream platform installation template for cursor synced from SKILL/cli/assets/templates/platforms/cursor.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/cursor.json"
+    },
+    {
+      "slug": "droid",
+      "kind": "platform",
+      "file": "platforms/droid.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/droid",
+      "name": "uiux_platform_template_droid",
+      "title": "UI UX Pro Max Platform Template (droid)",
+      "description": "Upstream platform installation template for droid synced from SKILL/cli/assets/templates/platforms/droid.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/droid.json"
+    },
+    {
+      "slug": "gemini",
+      "kind": "platform",
+      "file": "platforms/gemini.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/gemini",
+      "name": "uiux_platform_template_gemini",
+      "title": "UI UX Pro Max Platform Template (gemini)",
+      "description": "Upstream platform installation template for gemini synced from SKILL/cli/assets/templates/platforms/gemini.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/gemini.json"
+    },
+    {
+      "slug": "kilocode",
+      "kind": "platform",
+      "file": "platforms/kilocode.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/kilocode",
+      "name": "uiux_platform_template_kilocode",
+      "title": "UI UX Pro Max Platform Template (kilocode)",
+      "description": "Upstream platform installation template for kilocode synced from SKILL/cli/assets/templates/platforms/kilocode.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/kilocode.json"
+    },
+    {
+      "slug": "kiro",
+      "kind": "platform",
+      "file": "platforms/kiro.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/kiro",
+      "name": "uiux_platform_template_kiro",
+      "title": "UI UX Pro Max Platform Template (kiro)",
+      "description": "Upstream platform installation template for kiro synced from SKILL/cli/assets/templates/platforms/kiro.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/kiro.json"
+    },
+    {
+      "slug": "opencode",
+      "kind": "platform",
+      "file": "platforms/opencode.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/opencode",
+      "name": "uiux_platform_template_opencode",
+      "title": "UI UX Pro Max Platform Template (opencode)",
+      "description": "Upstream platform installation template for opencode synced from SKILL/cli/assets/templates/platforms/opencode.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/opencode.json"
+    },
+    {
+      "slug": "qoder",
+      "kind": "platform",
+      "file": "platforms/qoder.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/qoder",
+      "name": "uiux_platform_template_qoder",
+      "title": "UI UX Pro Max Platform Template (qoder)",
+      "description": "Upstream platform installation template for qoder synced from SKILL/cli/assets/templates/platforms/qoder.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/qoder.json"
+    },
+    {
+      "slug": "roocode",
+      "kind": "platform",
+      "file": "platforms/roocode.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/roocode",
+      "name": "uiux_platform_template_roocode",
+      "title": "UI UX Pro Max Platform Template (roocode)",
+      "description": "Upstream platform installation template for roocode synced from SKILL/cli/assets/templates/platforms/roocode.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/roocode.json"
+    },
+    {
+      "slug": "trae",
+      "kind": "platform",
+      "file": "platforms/trae.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/trae",
+      "name": "uiux_platform_template_trae",
+      "title": "UI UX Pro Max Platform Template (trae)",
+      "description": "Upstream platform installation template for trae synced from SKILL/cli/assets/templates/platforms/trae.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/trae.json"
+    },
+    {
+      "slug": "warp",
+      "kind": "platform",
+      "file": "platforms/warp.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/warp",
+      "name": "uiux_platform_template_warp",
+      "title": "UI UX Pro Max Platform Template (warp)",
+      "description": "Upstream platform installation template for warp synced from SKILL/cli/assets/templates/platforms/warp.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/warp.json"
+    },
+    {
+      "slug": "windsurf",
+      "kind": "platform",
+      "file": "platforms/windsurf.json",
+      "mime_type": "application/json",
+      "resource_uri": "uiux://platform-templates/windsurf",
+      "name": "uiux_platform_template_windsurf",
+      "title": "UI UX Pro Max Platform Template (windsurf)",
+      "description": "Upstream platform installation template for windsurf synced from SKILL/cli/assets/templates/platforms/windsurf.json.",
+      "source_relative_path": "SKILL/cli/assets/templates/platforms/windsurf.json"
     }
   ],
   "validation": {
@@ -904,8 +1313,10 @@
       "Severity",
       "Docs URL"
     ],
-    "stack_count": 13,
-    "extra_destination_stack_files": [],
+    "stack_count": 16,
+    "normalized_stack_files": {
+      "threejs": "inject_row_numbers"
+    },
     "domain_count": 11,
     "domain_required_columns": {
       "style": [
@@ -1047,6 +1458,14 @@
         "Popularity Rank",
         "Google Fonts URL"
       ]
-    }
+    },
+    "retained_runtime_domains": [
+      "landing",
+      "web"
+    ],
+    "template_count": 20,
+    "template_platform_count": 18,
+    "removed_destination_stack_files": [],
+    "removed_destination_template_files": []
   }
 }

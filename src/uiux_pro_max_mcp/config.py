@@ -4,6 +4,7 @@ from pathlib import Path
 
 PACKAGE_ROOT = Path(__file__).resolve().parent
 DATA_DIR = PACKAGE_ROOT / "data"
+TEMPLATES_DIR = PACKAGE_ROOT / "templates"
 ENGINE_DIR = PACKAGE_ROOT / "engine"
 SERVICES_DIR = PACKAGE_ROOT / "services"
 TOOLS_DIR = PACKAGE_ROOT / "tools"
